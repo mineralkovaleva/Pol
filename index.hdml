@@ -1,1 +1,728 @@
+<!DOCTYPE html>
+<html lang="pl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>MINERAL KOVALEVA | Architektura wewnętrznej równowagi</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cinzel+Decorative:wght@400;700&family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;1,300&family=Montserrat:wght@200;300;400;500;600&display=swap" rel="stylesheet">
+    
+    <style>
+        :root {
+            --void-black: #020203;
+            --imperial-gold: #d4af37;
+            --liquid-gold: #fbf5b7;
+            --deep-gold: #aa771c;
+            --aura-glow: rgba(251, 245, 183, 0.15);
+        }
 
+        body {
+            background-color: var(--void-black);
+            color: #f8fafc;
+            font-family: 'Montserrat', sans-serif;
+            overflow-x: hidden;
+            letter-spacing: 2px;
+        }
+
+        .font-alchemy { font-family: 'Cinzel Decorative', Georgia, serif; }
+        .font-temple { font-family: 'Cormorant Garamond', serif; }
+
+        .gold-fluid-text {
+            background: linear-gradient(135deg, var(--deep-gold) 0%, var(--liquid-gold) 35%, var(--imperial-gold) 60%, var(--deep-gold) 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        .gold-illuminated {
+            color: #fbf5b7;
+            text-shadow: 0 0 15px rgba(251, 245, 183, 0.5);
+        }
+
+        .lacquer-vault {
+            background: #06060a;
+            border: 1px solid rgba(212, 175, 55, 0.25);
+            border-radius: 2px;
+            transition: border-color 0.6s cubic-bezier(0.16, 1, 0.3, 1), box-shadow 0.6s ease;
+        }
+        .lacquer-vault:hover {
+            border-color: var(--imperial-gold);
+            box-shadow: 0 0 45px rgba(212, 175, 55, 0.08);
+        }
+
+        .vault-input {
+            background: #020203;
+            border: 1px solid rgba(251, 245, 183, 0.15);
+            color: #ffffff;
+            font-size: 11px;
+            letter-spacing: 2px;
+            padding: 16px;
+            width: 100%;
+            transition: all 0.4s ease;
+        }
+        .vault-input:focus {
+            outline: none;
+            border-color: var(--imperial-gold);
+            box-shadow: 0 0 15px rgba(212, 175, 55, 0.15);
+        }
+
+        .btn-sovereign-draw {
+            border: 1px solid var(--imperial-gold);
+            color: var(--imperial-gold);
+            font-size: 10px;
+            letter-spacing: 5px;
+            text-transform: uppercase;
+            padding: 14px 36px;
+            background: transparent;
+            transition: all 0.5s cubic-bezier(0.16, 1, 0.3, 1);
+            cursor: pointer;
+        }
+        .btn-sovereign-draw:hover {
+            background: var(--imperial-gold);
+            color: var(--void-black);
+            box-shadow: 0 0 30px rgba(212, 175, 55, 0.35);
+        }
+
+        .quiz-option {
+            border: 1px solid rgba(251, 245, 183, 0.15);
+            background: #06060a;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+        .quiz-option:hover {
+            border-color: rgba(212, 175, 55, 0.5);
+        }
+        .quiz-option.active {
+            border-color: var(--imperial-gold);
+            background: rgba(212, 175, 55, 0.05);
+            box-shadow: 0 0 20px rgba(212, 175, 55, 0.1);
+        }
+
+        .sanctuary-theater {
+            width: 340px;
+            height: 340px;
+            position: relative;
+            margin: 0 auto;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .auric-lens-flare {
+            position: absolute;
+            width: 240px;
+            height: 240px;
+            background: radial-gradient(circle, rgba(251, 245, 183, 0.14) 0%, rgba(212, 175, 55, 0.05) 50%, transparent 70%);
+            border-radius: 50%;
+            filter: blur(10px);
+            pointer-events: none;
+            animation: flarePulse 6s infinite ease-in-out;
+        }
+
+        @keyframes flarePulse {
+            0%, 100% { transform: scale(1); opacity: 0.7; }
+            50% { transform: scale(1.15); opacity: 1; }
+        }
+
+        @keyframes mandalaPulse {
+            0% { transform: scale(0.97) rotate(0deg); opacity: 0.4; }
+            50% { transform: scale(1.03) rotate(180deg); opacity: 0.8; }
+            100% { transform: scale(0.97) rotate(360deg); opacity: 0.4; }
+        }
+        
+        @keyframes crystalFloat {
+            0% { transform: translateY(-6px) rotateY(0deg); }
+            50% { transform: translateY(6px) rotateY(180deg); }
+            100% { transform: translateY(-6px) rotateY(360deg); }
+        }
+
+        .mandala-bg-lattice {
+            position: absolute;
+            width: 100%;
+            height: 100%;
+            animation: mandalaPulse 40s infinite linear;
+            pointer-events: none;
+        }
+
+        .crystal-core-3d {
+            position: absolute;
+            width: 180px;
+            height: 180px;
+            transform-style: preserve-3d;
+            animation: crystalFloat 10s infinite ease-in-out;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .vault-drawer {
+            max-height: 0;
+            overflow: hidden;
+            opacity: 0;
+            transition: max-height 0.8s cubic-bezier(0.16, 1, 0.3, 1), opacity 0.6s ease;
+        }
+
+        #cosmic-dust-canvas {
+            position: fixed;
+            top: 0; left: 0;
+            width: 100%; height: 100%;
+            z-index: 0;
+            opacity: 0.18;
+            pointer-events: none;
+        }
+    </style>
+</head>
+<body class="antialiased selection:bg-amber-500/20 selection:text-amber-200">
+
+    <canvas id="cosmic-dust-canvas"></canvas>
+
+    <header class="fixed w-full z-50 px-4 sm:px-8 py-5 bg-[#020203]/90 backdrop-blur-2xl border-b border-white/[0.05]">
+        <div class="max-w-7xl mx-auto flex flex-col md:flex-row justify-between items-center gap-4">
+            <div class="font-alchemy text-sm sm:text-base md:text-lg gold-fluid-text tracking-[4px] font-bold uppercase whitespace-nowrap">
+                MINERAL KOVALEVA
+            </div>
+            <div class="flex flex-wrap justify-center gap-4 sm:gap-8 text-[9px] uppercase tracking-[2px] text-slate-300 font-light">
+                <a href="#philosophy" class="hover:text-amber-300 transition-colors">Fenomen</a>
+                <a href="#essence" class="hover:text-amber-300 transition-colors">Istota fenomenu</a>
+                <a href="#production" class="hover:text-amber-300 transition-colors">Synteza matrycy</a>
+                <a href="#calibrator" class="hover:text-amber-300 transition-colors">Kalibrator</a>
+                <a href="#matrix" class="hover:text-amber-300 transition-colors">Matryca cen</a>
+            </div>
+        </div>
+    </header>
+
+    <section class="relative z-10 min-h-screen flex flex-col justify-center items-center text-center px-6 pt-32 pb-16" id="philosophy">
+        <span class="text-[9px] md:text-xs uppercase tracking-[7px] gold-illuminated mb-6 font-medium text-center max-w-xl">
+            BIOLOGICZNY PRZEWODNIK WYŻSZYCH STANÓW
+        </span>
+        
+        <div class="sanctuary-theater mb-4">
+            <div class="auric-lens-flare"></div>
+            
+            <svg class="mandala-bg-lattice text-amber-400/30" viewBox="0 0 200 200" xmlns="http://www.w3.org/2000/svg">
+                <circle cx="100" cy="100" r="96" fill="none" stroke="currentColor" stroke-width="0.6" stroke-dasharray="3,4"/>
+                <circle cx="100" cy="100" r="72" fill="none" stroke="currentColor" stroke-width="0.5"/>
+                <polygon points="100,20 170,140 30,140" fill="none" stroke="currentColor" stroke-width="0.5"/>
+                <polygon points="100,180 170,60 30,60" fill="none" stroke="currentColor" stroke-width="0.5"/>
+                <polygon points="100,40 155,125 45,125" fill="none" stroke="rgba(251,245,183,0.6)" stroke-width="0.75"/>
+            </svg>
+            
+            <div class="crystal-core-3d">
+                <svg class="w-28 h-40 filter drop-shadow-[0_0_35px_rgba(251,245,183,0.6)]" viewBox="0 0 100 140" xmlns="http://www.w3.org/2000/svg">
+                    <polygon points="50,5 88,60 50,82" fill="rgba(251,245,183,0.45)" stroke="rgba(251,245,183,0.8)" stroke-width="0.75"/>
+                    <polygon points="50,5 12,60 50,82" fill="rgba(212,175,55,0.3)" stroke="rgba(251,245,183,0.7)" stroke-width="0.75"/>
+                    <polygon points="50,135 88,60 50,82" fill="rgba(170,119,28,0.5)" stroke="rgba(212,175,55,0.75)" stroke-width="0.75"/>
+                    <polygon points="50,135 12,60 50,82" fill="rgba(251,245,183,0.25)" stroke="rgba(212,175,55,0.75)" stroke-width="0.75"/>
+                </svg>
+            </div>
+        </div>
+
+        <h1 class="font-alchemy text-2xl md:text-5xl lg:text-6xl font-bold tracking-[3px] mb-6 max-w-4xl leading-tight text-white">
+            JEŚLI PRZEBUDZENIE <br><span class="gold-fluid-text">ISTNIEJE</span>
+        </h1>
+        
+        <div class="w-24 h-[1px] bg-gradient-to-r from-transparent via-amber-400/60 to-transparent my-4"></div>
+        
+        <p class="max-w-2xl text-slate-300 font-light text-xs md:text-sm tracking-wide leading-relaxed normal-case my-4">
+            ...to wymaga ono nie tylko medytacji, ale także nowej biologicznej architektury ciała. Duchowe przejście na wyższe systemy to czysta fizyka przewodnictwa. Kryształ Kowalewa został stworzony jako ostateczna materialna kotwica: przebudowuje obwód elektromagnetyczny komórek, pozwalając świadomości zachować wzorcowy stan klarowności nawet w środku chaosu metropolii.
+        </p>
+
+        <div class="flex flex-wrap gap-4 justify-center mt-6">
+            <a href="#calibrator" class="btn-sovereign-draw text-[10px]">Uruchom kalibrator</a>
+            <a href="#matrix" class="btn-sovereign-draw text-[10px] opacity-80 hover:opacity-100">Matryca poziomów 3-6-9</a>
+        </div>
+    </section>
+
+    <section id="essence" class="relative z-10 max-w-6xl mx-auto px-6 py-24 border-t border-white/[0.05]">
+        <div class="text-center mb-16">
+            <span class="text-[10px] uppercase tracking-[6px] text-amber-300 font-medium block mb-2">Natura cudu</span>
+            <h2 class="font-alchemy text-2xl md:text-3xl text-white tracking-[3px]">ANATOMIA MATRYCY KRYSTALICZNEJ</h2>
+        </div>
+
+        <div class="grid grid-cols-1 lg:grid-cols-2 gap-8">
+            <div class="lacquer-vault p-8 md:p-12 relative overflow-hidden">
+                <span class="text-[10px] font-alchemy text-amber-300 tracking-[3px] block font-semibold mb-4">✨ CZYM TO JEST?</span>
+                <h3 class="font-alchemy text-lg text-white mb-4 tracking-wide">Żywa struktura aktywowana w Twoim wnętrzu</h3>
+                <p class="text-xs text-slate-300 leading-relaxed font-light">
+                    To nie jest klasyczny suplement diety ani zwykłe minerały. To wysokostrukturyzowana matryca biomimetyczna. 
+                    <br><br>
+                    <strong>Główny cud technologii:</strong> minerał jest całkowicie autonomiczny. Świadomie nie rozpuszcza się w szklance wody, pozostając obojętnym w środowisku zewnętrznym. Sekret ujawnia się po spożyciu: w kontakcie z elektrolitami i płynami organicznymi Twojego ciała kryształ natychmiast się aktywuje. Błyskawicznie przebudowuje płyn międzykomórkowy zgodnie z zasadą idealnej świętej geometrii, zamieniając Twój organizm w rezonator o wysokiej częstotliwości.
+                </p>
+            </div>
+
+            <div class="lacquer-vault p-8 md:p-12 relative overflow-hidden">
+                <span class="text-[10px] font-alchemy text-amber-300 tracking-[3px] block font-semibold mb-4">👁 PO CO I DLA KOGO?</span>
+                <h3 class="font-alchemy text-lg text-white mb-4 tracking-wide">Efekt nieustannego odosobnienia (retreatu) w mieście</h3>
+                <p class="text-xs text-slate-300 leading-relaxed font-light">
+                    Każdy, kto choć raz doświadczył poszerzenia świadomości na retreatach, zna fenomen „powrotu do starych wzorców”: w górach lub na Bali umysł jest kryształowo czysty, ale po powrocie do biura stres i miejski zgiełk natychmiast resetują te ustawienia.
+                    <br><br>
+                    Mineral Kovaleva został stworzony dla tych, którzy chcą uczynić stan głębokiej uważności swoim bazowym oprogramowaniem. Zaciera ślady wypalenia, usuwa chaotyczny „mentalny spam” i tworzy wokół Ciebie niewidzialny kokon stabilności psychologicznej. To luksus absolutnej wewnętrznej ciszy, dostępny każdego dnia.
+                </p>
+            </div>
+        </div>
+    </section>
+
+    <section id="production" class="relative z-10 max-w-6xl mx-auto px-6 py-16 border-t border-white/[0.05]">
+        <div class="text-center mb-12">
+            <span class="text-[10px] uppercase tracking-[6px] text-amber-300 font-medium block mb-2">Triumf technologiczny</span>
+            <h2 class="font-alchemy text-2xl md:text-3xl text-white tracking-[3px]">JAK TO PRODUKUJEMY?</h2>
+            <p class="text-xs text-slate-400 mt-2">Połączenie fizyki kwantowej, rezonansu falowego i separacji laboratoryjnej</p>
+        </div>
+
+        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
+            <div class="lacquer-vault p-6 space-y-3">
+                <div class="font-alchemy text-xs text-amber-300 tracking-widest font-semibold">I. IZOLACJA MATRYCY</div>
+                <p class="text-xs text-slate-300 font-light leading-relaxed">Rzadkie, naturalne związki mineralne przechodzą oczyszczanie ultradźwiękowe z wszelkich zanieczyszczeń geopatogennych i antropogenicznych.</p>
+            </div>
+            <div class="lacquer-vault p-6 space-y-3">
+                <div class="font-alchemy text-xs text-amber-300 tracking-widest font-semibold">II. SYNTEZA CZĘSTOTLIWOŚCI</div>
+                <p class="text-xs text-slate-300 font-light leading-relaxed">W procesie delikatnego dojrzewania sieć krystaliczna jest poddawana działaniu fal dźwiękowych o wysokiej częstotliwości, co programuje strukturę na idealną równowagę.</p>
+            </div>
+            <div class="lacquer-vault p-6 space-y-3">
+                <div class="font-alchemy text-xs text-amber-300 tracking-widest font-semibold">III. FIKSACJA PAMIĘCI</div>
+                <p class="text-xs text-slate-300 font-light leading-relaxed">Kryształ zostaje zapieczętowany w fazie maksymalnej pojemności energetycznej. Jego geometria jest ściśle utrwalona aż do momentu kontaktu ze środowiskiem ludzkim.</p>
+            </div>
+            <div class="lacquer-vault p-6 space-y-3">
+                <div class="font-alchemy text-xs text-amber-300 tracking-widest font-semibold">IV. ORGANICZNA REAKCJA</div>
+                <p class="text-xs text-slate-300 font-light leading-relaxed">Po dostaniu się do organizmu minerał nie marnuje energii na przyswajanie, lecz natychmiast integruje się z więziami biologicznymi, uruchamiając kalibrację.</p>
+            </div>
+        </div>
+    </section>
+
+    <section class="relative z-10 max-w-4xl mx-auto px-6 py-12 border-t border-white/[0.05]">
+        <div class="text-center mb-12">
+            <span class="text-[10px] uppercase tracking-[6px] text-amber-300 font-medium block mb-2">Etapy ewolucji Twojego systemu</span>
+            <h2 class="font-alchemy text-2xl text-white tracking-[3px]">FAZY TRANSFORMACJI</h2>
+        </div>
+
+        <div class="space-y-4">
+            <div class="lacquer-vault p-6 md:p-8">
+                <h4 class="text-xs font-alchemy text-amber-300 uppercase tracking-widest font-medium mb-2">🔹 Faza 1: Oczyszczanie dróg przewodzenia (1. miesiąc)</h4>
+                <p class="text-xs text-slate-300 font-light leading-relaxed">Minerał usuwa „szum” na poziomie układu nerwowego. Znika syndrom przewlekłego zmęczenia, powraca głęboka faza snu. Komórki przechodzą w energooszczędny tryb stabilności.</p>
+            </div>
+            <div class="lacquer-vault p-6 md:p-8">
+                <h4 class="text-xs font-alchemy text-amber-300 uppercase tracking-widest font-medium mb-2">🔹 Faza 2: Krystalizacja umysłu (2–3. miesiąc)</h4>
+                <p class="text-xs text-slate-300 font-light leading-relaxed">Wewnętrzny dialog cichnie. Pojawia się stan „obserwatora”, charakterystyczny dla głębokiej medytacji. Decyzje podejmowane są z punktu absolutnej klarowności, rośnie skala myślenia.</p>
+            </div>
+            <div class="lacquer-vault p-6 md:p-8">
+                <h4 class="text-xs font-alchemy text-amber-300 uppercase tracking-widest font-medium mb-2">🔹 Faza 3: Rezonans kwantowy (do 6 miesięcy)</h4>
+                <p class="text-xs text-slate-300 font-light leading-relaxed">Twoje ciało jest w pełni przystosowane do utrzymywania wysokich częstotliwości świadomości. Fizycznie emitujesz stan spokoju i siły („efekt obecności”), zmieniając przestrzeń wokół siebie.</p>
+            </div>
+        </div>
+        <p class="font-temple text-center text-xl md:text-2xl italic text-amber-400 mt-10">„Wyższy porządek to nie cud magii. To bezbłędnie dostrojona biologia”.</p>
+    </section>
+
+    <section id="calibrator" class="relative z-10 max-w-3xl mx-auto px-6 py-12 border-t border-white/[0.05]">
+        <div class="text-center mb-12">
+            <span class="text-[10px] uppercase tracking-[6px] text-amber-300 font-medium block mb-2">Indywidualny dobór</span>
+            <h2 class="font-alchemy text-2xl text-white tracking-[3px]">SYSTEM KALIBRACJI ŚRODOWISK</h2>
+            <p class="text-xs text-slate-400 mt-2">Odpowiedz na 3 pytania, aby obliczyć gęstość matrycy dopasowaną do Twoich aktualnych potrzeb</p>
+        </div>
+
+        <div class="lacquer-vault p-6 md:p-10 space-y-6 relative">
+            
+            <div class="quiz-step" id="q-step-1">
+                <span class="text-[9px] uppercase text-amber-400 font-mono tracking-widest block mb-2">Pytanie 1 z 3</span>
+                <h4 class="text-xs md:text-sm uppercase text-slate-200 font-medium tracking-wide mb-4">Jaki jest Twój aktualny poziom obciążeń psychicznych i strategicznych?</h4>
+                <div class="grid grid-cols-1 gap-3">
+                    <div class="quiz-option p-4 text-xs text-slate-300" onclick="selectOption(1, 1, this)">Normalny rytm miejski (chcę usunąć zmęczenie w tle)</div>
+                    <div class="quiz-option p-4 text-xs text-slate-300" onclick="selectOption(1, 2, this)">Wysokie obciążenia (zarządzanie procesami, stały kontakt pod telefonem/online)</div>
+                    <div class="quiz-option p-4 text-xs text-slate-300" onclick="selectOption(1, 3, this)">Obciążenia szczytowe (zarządzanie kryzysowe, głębokie transformacje duchowe)</div>
+                </div>
+            </div>
+
+            <div class="quiz-step hidden" id="q-step-2">
+                <span class="text-[9px] uppercase text-amber-400 font-mono tracking-widest block mb-2">Pytanie 2 z 3</span>
+                <h4 class="text-xs md:text-sm uppercase text-slate-200 font-medium tracking-wide mb-4">Jaki jest główny priorytet dla Twojego systemu?</h4>
+                <div class="grid grid-cols-1 gap-3">
+                    <div class="quiz-option p-4 text-xs text-slate-300" onclick="selectOption(2, 1, this)">Regeneracja podstawowych zasobów zdrowia i normalizacja snu</div>
+                    <div class="quiz-option p-4 text-xs text-slate-300" onclick="selectOption(2, 2, this)">Poszerzenie osobistej pojemności energetycznej, laserowa koncentracja uwagi</div>
+                    <div class="quiz-option p-4 text-xs text-slate-300" onclick="selectOption(2, 3, this)">Głęboka stabilizacja świadomości po retreatach i praktykach duchowych</div>
+                </div>
+            </div>
+
+            <div class="quiz-step hidden" id="q-step-3">
+                <span class="text-[9px] uppercase text-amber-400 font-mono tracking-widest block mb-2">Pytanie 3 z 3</span>
+                <h4 class="text-xs md:text-sm uppercase text-slate-200 font-medium tracking-wide mb-4">Czy masz doświadczenie w przyjmowaniu ustrukturyzowanych lub jednoatomowych kompleksów?</h4>
+                <div class="grid grid-cols-1 gap-3">
+                    <div class="quiz-option p-4 text-xs text-slate-300" onclick="selectOption(3, 1, this)">Nie, to moje pierwsze doświadczenie z kalibracją środowisk wewnętrznych</div>
+                    <div class="quiz-option p-4 text-xs text-slate-300" onclick="selectOption(3, 2, this)">Tak, regularnie stosuję narzędzia biohackingu / piję adaptogeny</div>
+                    <div class="quiz-option p-4 text-xs text-slate-300" onclick="selectOption(3, 3, this)">Tak, praktykuję świadome zarządzanie stanami wewnętrznymi</div>
+                </div>
+            </div>
+
+            <div class="quiz-result hidden text-center py-6 space-y-4" id="quiz-result-box">
+                <span class="text-[10px] uppercase text-amber-400 font-bold tracking-[4px] block">Analiza zakończona</span>
+                <div id="recommended-module-title" class="font-alchemy text-xl md:text-2xl text-white gold-fluid-text">Wektor został określony</div>
+                <p id="recommended-module-desc" class="text-xs text-slate-300 max-w-md mx-auto leading-relaxed px-4 font-light"></p>
+                <button class="btn-sovereign-draw text-[9px] mt-4" onclick="scrollToMatrix()">Zobacz w matrycy cen</button>
+            </div>
+        </div>
+    </section>
+
+    <section id="matrix" class="relative z-10 max-w-6xl mx-auto px-6 py-16 border-t border-white/[0.05]">
+        <div class="text-center mb-16">
+            <span class="text-[10px] uppercase tracking-[8px] text-gray-400 block mb-3">Główny katalog</span>
+            <h2 class="font-alchemy text-2xl md:text-3xl text-white tracking-[4px]">MATRYCA POZIOMÓW (3–6–9)</h2>
+            <p class="text-xs text-slate-400 mt-2">Wybierz wymagany poziom gęstości, aby zainicjować protokół logistyczny</p>
+        </div>
+
+        <div class="grid grid-cols-1 lg:grid-cols-3 gap-8">
+            
+            <div class="lacquer-vault p-6 flex flex-col justify-between" id="tier-basic">
+                <div class="space-y-4">
+                    <span class="text-[10px] font-alchemy font-bold text-amber-300 tracking-[2px] bg-amber-500/10 px-3 py-1 border border-amber-500/20 inline-block">[3] INICJACJA</span>
+                    <h3 class="font-alchemy text-lg text-white font-medium">Basic Tier</h3>
+                    <p class="text-slate-400 text-xs font-light">Łagodny start systemu. Eliminacja stresu miejskiego, wyrównanie snu i podstawowego przewodnictwa.</p>
+                    
+                    <div class="border-t border-white/[0.05] pt-4 space-y-2">
+                        <div onclick="initiateCheckout('Level 1: Light (€144)')" class="flex justify-between items-center p-3 bg-black/40 border border-white/[0.04] hover:border-amber-400/60 cursor-pointer transition-all">
+                            <span class="text-xs text-slate-200">Level 1: Light</span>
+                            <strong class="text-amber-300 font-mono text-xs">€144</strong>
+                        </div>
+                        <div onclick="initiateCheckout('Level 2: Standard (€233)')" class="flex justify-between items-center p-3 bg-black/40 border border-white/[0.04] hover:border-amber-400/60 cursor-pointer transition-all">
+                            <span class="text-xs text-slate-200">Level 2: Standard</span>
+                            <strong class="text-amber-300 font-mono text-xs">€233</strong>
+                        </div>
+                        <div onclick="initiateCheckout('Level 3: Professional (€377)')" class="flex justify-between items-center p-3 bg-black/40 border border-white/[0.04] hover:border-amber-400/60 cursor-pointer transition-all">
+                            <span class="text-xs text-slate-200">Level 3: Professional</span>
+                            <strong class="text-amber-300 font-mono text-xs">€377</strong>
+                        </div>
+                    </div>
+                </div>
+                <div class="text-[9px] text-slate-500 text-center mt-6">Kliknij na poziom, aby zamówić</div>
+            </div>
+
+            <div class="lacquer-vault p-6 flex flex-col justify-between" id="tier-premium">
+                <div class="space-y-4">
+                    <span class="text-[10px] font-alchemy font-bold text-amber-300 tracking-[2px] bg-amber-500/10 px-3 py-1 border border-amber-500/20 inline-block">[6] REGULACJA</span>
+                    <h3 class="font-alchemy text-lg text-white font-medium">Premium Tier</h3>
+                    <p class="text-slate-400 text-xs font-light">Dla liderów opinii, top menedżerów i praktyków. Absolutna koncentracja uwagi, ochrona przed wypaleniem.</p>
+                    
+                    <div class="border-t border-white/[0.05] pt-4 space-y-2">
+                        <div onclick="initiateCheckout('Level 4: Core (€610)')" class="flex justify-between items-center p-3 bg-black/40 border border-white/[0.04] hover:border-amber-400/60 cursor-pointer transition-all">
+                            <span class="text-xs text-slate-200">Level 4: Core</span>
+                            <strong class="text-amber-300 font-mono text-xs">€610</strong>
+                        </div>
+                        <div onclick="initiateCheckout('Level 5: Advanced (€987)')" class="flex justify-between items-center p-3 bg-black/40 border border-white/[0.04] hover:border-amber-400/60 cursor-pointer transition-all">
+                            <span class="text-xs text-slate-200">Level 5: Advanced</span>
+                            <strong class="text-amber-300 font-mono text-xs">€987</strong>
+                        </div>
+                        <div onclick="initiateCheckout('Level 6: Exclusive (€1597)')" class="flex justify-between items-center p-3 bg-black/40 border border-white/[0.04] hover:border-amber-400/60 cursor-pointer transition-all">
+                            <span class="text-xs text-slate-200">Level 6: Exclusive</span>
+                            <strong class="text-amber-300 font-mono text-xs">€1597</strong>
+                        </div>
+                    </div>
+                </div>
+                <div class="text-[9px] text-slate-500 text-center mt-6">Kliknij na poziom, aby zamówić</div>
+            </div>
+
+            <div class="lacquer-vault p-6 flex flex-col justify-between" id="tier-elite">
+                <div class="space-y-4">
+                    <span class="text-[10px] font-alchemy font-bold text-amber-300 tracking-[2px] bg-amber-500/10 px-3 py-1 border border-amber-500/20 inline-block">[9] INTEGRACJA</span>
+                    <h3 class="font-alchemy text-lg text-white font-medium">Elite Tier</h3>
+                    <p class="text-slate-400 text-xs font-light">Maksymalny współczynnik gęstości. Utrwalenie głębokich transformacji i doświadczenia przebudzenia.</p>
+                    
+                    <div class="border-t border-white/[0.05] pt-4 space-y-2">
+                        <div onclick="initiateCheckout('Level 7: Initial Elite (€2584)')" class="flex justify-between items-center p-3 bg-black/40 border border-white/[0.04] hover:border-amber-400/60 cursor-pointer transition-all">
+                            <span class="text-xs text-slate-200">Level 7: Initial</span>
+                            <strong class="text-amber-300 font-mono text-xs">€2584</strong>
+                        </div>
+                        <div onclick="initiateCheckout('Level 8: Extended Elite (€4181)')" class="flex justify-between items-center p-3 bg-black/40 border border-white/[0.04] hover:border-amber-400/60 cursor-pointer transition-all">
+                            <span class="text-xs text-slate-200">Level 8: Extended</span>
+                            <strong class="text-amber-300 font-mono text-xs">€4181</strong>
+                        </div>
+                        <div onclick="initiateCheckout('Level 9: Premium Elite (€6765)')" class="flex justify-between items-center p-3 bg-black/40 border border-white/[0.04] hover:border-amber-400/60 cursor-pointer transition-all">
+                            <span class="text-xs text-slate-200">Level 9: Premium</span>
+                            <strong class="text-amber-300 font-mono text-xs">€6765</strong>
+                        </div>
+                    </div>
+                </div>
+                <div class="text-[9px] text-slate-500 text-center mt-6">Kliknij na poziom, aby zamówić</div>
+            </div>
+
+        </div>
+    </section>
+
+    <section id="ritual" class="relative z-10 max-w-4xl mx-auto px-6 py-12 text-center">
+        <span class="text-[10px] uppercase tracking-[7px] text-amber-400 font-semibold block mb-4">Poranne Misterium</span>
+        <h2 class="font-alchemy text-xl md:text-2xl text-white tracking-[5px] mb-8">PROTOKÓŁ INICJACJI</h2>
+        
+        <div class="lacquer-vault p-8 md:p-12 max-w-2xl mx-auto border-dashed border-amber-500/30 space-y-6">
+            <p class="text-xs tracking-[3px] uppercase text-slate-200 font-medium">Kryształ jest autonomiczny i nie wymaga rozpuszczania w wodzie.</p>
+            <p class="text-amber-300 font-temple text-xl md:text-2xl italic font-light max-w-xl mx-auto leading-relaxed py-4 border-y border-white/[0.05]">
+                Każdego ranka przyjmuj jeden kryształ na czczo. W kontakcie z Twoim organizmem matryca natychmiast odczytuje Twój marker biologiczny i uruchamia proces dostrajania falowego. Po przyjęciu pozostań w ciszy przez 5 minut, ustalając wektor dnia.
+            </p>
+            <div class="bg-black/80 inline-block px-8 py-4 border border-amber-500/40 font-alchemy text-xs text-white tracking-[3px] shadow-2xl">
+                CUD I CZYSTA NAUKA W JEDNYM PUNKCIE.
+            </div>
+        </div>
+    </section>
+
+    <section id="checkout-section" class="relative z-10 max-w-2xl mx-auto px-6 py-12 pb-32 hidden">
+        <div class="lacquer-vault p-8 md:p-12 bg-[#020203]">
+            <div class="w-6 h-6 border border-amber-500/40 rotate-45 mx-auto mb-4 flex items-center justify-center">
+                <div class="w-1.5 h-1.5 bg-amber-400"></div>
+            </div>
+            <h3 class="text-center font-alchemy text-[11px] uppercase tracking-[4px] text-amber-300 mb-6 font-semibold">
+                PROTOKÓŁ LOGISTYCZNY ZGŁOSZENIA
+            </h3>
+            
+            <div class="summary-box mb-6 bg-black/50 p-4 border-l-2 border-amber-400 text-xs">
+                Wybrana konfiguracja: <strong id="selected-level-name" class="text-amber-300 font-medium">—</strong>
+            </div>
+            
+            <form id="orderForm" onsubmit="transmitSovereignData(event)" class="space-y-5">
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                    <div>
+                        <label class="block text-[9px] uppercase tracking-wider text-slate-400 mb-2">Imię i nazwisko odbiorcy</label>
+                        <input type="text" id="form-fio" required placeholder="Jan Kowalski" class="vault-input">
+                    </div>
+                    <div>
+                        <label class="block text-[9px] uppercase tracking-wider text-slate-400 mb-2">Telefon kontaktowy</label>
+                        <input type="tel" id="form-phone" required placeholder="+48 123 456 789" class="vault-input">
+                    </div>
+                </div>
+
+                <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
+                    <div>
+                        <label class="block text-[9px] uppercase tracking-wider text-slate-400 mb-2">Kraj</label>
+                        <input type="text" id="form-country" required placeholder="Polska" class="vault-input">
+                    </div>
+                    <div>
+                        <label class="block text-[9px] uppercase tracking-wider text-slate-400 mb-2">Miasto</label>
+                        <input type="text" id="form-city" required placeholder="Warszawa" class="vault-input">
+                    </div>
+                    <div>
+                        <label class="block text-[9px] uppercase tracking-wider text-slate-400 mb-2">Kod pocztowy</label>
+                        <input type="text" id="form-zip" required placeholder="00-001" class="vault-input">
+                    </div>
+                </div>
+
+                <div>
+                    <label class="block text-[9px] uppercase tracking-wider text-slate-400 mb-2">Adres dostawy kurierskiej</label>
+                    <input type="text" id="form-address" required placeholder="ul. Marszałkowska 12 m. 45" class="vault-input">
+                </div>
+
+                <div class="pt-4 border-t border-white/[0.05]">
+                    <label class="block text-[9px] uppercase tracking-wider text-amber-400/80 mb-3">Kanał rozliczenia kwantowego</label>
+                    <div class="grid grid-cols-2 gap-4">
+                        <label class="quiz-option p-4 block text-center rounded-none relative" id="pay-label-bank">
+                            <input type="radio" name="payment_method" value="Przelew bankowy" checked class="hidden" onclick="togglePaymentView('bank')">
+                            <span class="text-[10px] uppercase tracking-wider text-slate-200">Przelew bankowy</span>
+                        </label>
+                        <label class="quiz-option p-4 block text-center rounded-none relative" id="pay-label-crypto">
+                            <input type="radio" name="payment_method" value="Kryptowaluta (USDT)" class="hidden" onclick="togglePaymentView('crypto')">
+                            <span class="text-[10px] uppercase tracking-wider text-slate-200">Kryptowaluta</span>
+                        </label>
+                    </div>
+                </div>
+
+                <div id="crypto-details-vault" class="vault-drawer bg-amber-500/[0.02] border border-amber-500/20 p-4 font-mono text-[10px] text-slate-200 text-center space-y-2">
+                    <div class="text-amber-400 uppercase tracking-widest text-[9px]">ADRES DO PŁATNOŚCI (USDT TRC20)</div>
+                    <div class="bg-black p-3 border border-white/[0.06] break-all select-all text-amber-200 text-xs tracking-normal">
+                        TKvQLrvGGdmeutgXsd4HSVjCc8V8dfa2Xe
+                    </div>
+                    <div class="text-[8px] text-slate-400">Kliknij powyższy wiersz, aby skopiować adres. Po transakcji przekaż hash menedżerowi.</div>
+                </div>
+
+                <button type="submit" class="btn-sovereign-draw w-full py-4 text-[10px] mt-2">
+                    Wyślij zapytanie do Alchemica Council
+                </button>
+            </form>
+
+            <div id="checkout-success-message" class="hidden text-center py-6 space-y-3">
+                <p class="text-amber-400 font-alchemy text-base tracking-widest">PROCES SYNCHRONIZACJI URUCHOMIONY</p>
+                <p class="text-xs text-slate-300 font-light leading-relaxed">
+                    Informacje płatnicze zostały zweryfikowane. Dialog przechodzi w tryb bezpośredniej interakcji. Twój osobisty kurator dołączy w ciągu kilku minut.
+                </p>
+                <p class="font-temple italic text-slate-500 text-sm">„Cicha siła nie znosi pośpiechu. Ład już się tworzy”.</p>
+            </div>
+        </div>
+    </section>
+
+    <footer class="relative z-10 border-t border-white/[0.04] bg-black/40 py-10 text-center text-[9px] text-gray-400 tracking-[4px] uppercase">
+        © 2026 MINERAL KOVALEVA. Wszelkie matryce intelektualne zastrzeżone.
+    </footer>
+
+    <script>
+        let quizAnswers = { 1: null, 2: null, 3: null };
+
+        function selectOption(step, optionIndex, element) {
+            const container = element.parentElement;
+            Array.from(container.children).forEach(child => child.classList.remove('active'));
+            element.classList.add('active');
+
+            quizAnswers[step] = optionIndex;
+
+            setTimeout(() => {
+                if (step < 3) {
+                    document.getElementById(`q-step-${step}`).classList.add('hidden');
+                    document.getElementById(`q-step-${step + 1}`).classList.remove('hidden');
+                } else {
+                    document.getElementById(`q-step-3`).classList.add('hidden');
+                    calculateQuizResult();
+                }
+            }, 400);
+        }
+
+        function calculateQuizResult() {
+            const resultBox = document.getElementById('quiz-result-box');
+            const title = document.getElementById('recommended-module-title');
+            const desc = document.getElementById('recommended-module-desc');
+
+            resultBox.classList.remove('hidden');
+
+            const total = quizAnswers[1] + quizAnswers[2] + quizAnswers[3];
+            let targetTier = "";
+
+            if (total >= 8) {
+                title.innerText = "Twój kontur: Elite Tier (Poziomy 7–9)";
+                desc.innerText = "Twój system biologiczny jest gotowy na szczytowe częstotliwości poszerzania. Wymagana jest maksymalna gęstość matrycy w celu integracji wyższych doświadczeń duchowych i utrwalenia stanu przebudzenia.";
+                targetTier = "tier-elite";
+            } else if (total >= 5) {
+                title.innerText = "Twój kontur: Premium Tier (Poziomy 4–6)";
+                desc.innerText = "Idealnie zbalansowana gęstość dla ochrony świadomości w metropolii. Tworzy stabilną barierę przeciwko wypaleniu psychicznemu i aktywuje laserową koncentrację uwagi.";
+                targetTier = "tier-premium";
+            } else {
+                title.innerText = "Twój kontur: Basic Tier (Poziomy 1–3)";
+                desc.innerText = "Łagodne dostrojenie i oczyszczenie środowisk wewnętrznych. Optymalny punkt wejścia dla łagodnej regeneracji snu, usunięcia przewlekłego zmęczenia i przygotowania ciała na nowe częstotliwości.";
+                targetTier = "tier-basic";
+            }
+
+            window.recommendedTierId = targetTier;
+        }
+
+        function scrollToMatrix() {
+            document.getElementById('matrix').scrollIntoView({ behavior: 'smooth' });
+            document.querySelectorAll('.lacquer-vault').forEach(card => card.style.borderColor = '');
+            if(window.recommendedTierId) {
+                const target = document.getElementById(window.recommendedTierId);
+                if(target) target.style.borderColor = '#d4af37';
+            }
+        }
+
+        function initiateCheckout(levelName) {
+            const checkoutSec = document.getElementById('checkout-section');
+            checkoutSec.classList.remove('hidden');
+            document.getElementById('selected-level-name').innerText = levelName;
+            
+            document.getElementById('orderForm').classList.remove('hidden');
+            document.getElementById('checkout-success-message').classList.add('hidden');
+
+            checkoutSec.scrollIntoView({ behavior: 'smooth' });
+        }
+
+        function togglePaymentView(type) {
+            const bankLabel = document.getElementById('pay-label-bank');
+            const cryptoLabel = document.getElementById('pay-label-crypto');
+            const cryptoVault = document.getElementById('crypto-details-vault');
+
+            if(type === 'crypto') {
+                cryptoLabel.classList.add('active');
+                bankLabel.classList.remove('active');
+                cryptoVault.style.maxHeight = cryptoVault.scrollHeight + "px";
+                cryptoVault.style.opacity = "1";
+                cryptoVault.style.marginTop = "16px";
+            } else {
+                bankLabel.classList.add('active');
+                cryptoLabel.classList.remove('active');
+                cryptoVault.style.maxHeight = "0px";
+                cryptoVault.style.opacity = "0";
+                cryptoVault.style.marginTop = "0px";
+            }
+        }
+        togglePaymentView('bank');
+
+        function transmitSovereignData(event) {
+            event.preventDefault();
+
+            const TELEGRAM_BOT_TOKEN = '8647552810:AAEP152jddpsbl39b04CzWkS1sYaAaGLRX4'; 
+            const TELEGRAM_CHAT_ID = '5593779037';
+
+            const levelName = document.getElementById('selected-level-name').innerText;
+            const fio = document.getElementById('form-fio').value;
+            const phone = document.getElementById('form-phone').value;
+            const country = document.getElementById('form-country').value;
+            const city = document.getElementById('form-city').value;
+            const zip = document.getElementById('form-zip').value;
+            const address = document.getElementById('form-address').value;
+            const paymentMethod = document.querySelector('input[name="payment_method"]:checked').value;
+
+            const textMessage = `🔔 <b>Nowe zgłoszenie: MINERAL KOVALEVA</b>\n\n` +
+                                `📦 <b>Konfiguracja:</b> ${levelName}\n` +
+                                `👤 <b>Klient:</b> ${fio}\n` +
+                                `📞 <b>Telefon:</b> ${phone}\n` +
+                                `🌍 <b>Lokalizacja:</b> ${country}, m. ${city}, ${zip}\n` +
+                                `🏠 <b>Adres dostawy:</b> ${address}\n` +
+                                `💳 <b>Metoda rozliczenia:</b> ${paymentMethod}`;
+
+            const requestUrl = `https://api.telegram.org/bot${TELEGRAM_BOT_TOKEN}/sendMessage`;
+
+            fetch(requestUrl, {
+                method: 'POST',
+                headers: { 'Content-Type': 'application/json' },
+                body: JSON.stringify({
+                    chat_id: TELEGRAM_CHAT_ID,
+                    text: textMessage,
+                    parse_mode: 'HTML'
+                })
+            })
+            .then(response => {
+                if(response.ok) {
+                    document.getElementById('orderForm').classList.add('hidden');
+                    document.getElementById('checkout-success-message').classList.remove('hidden');
+                } else {
+                    alert('Wystąpił błąd systemowy podczas przesyłania danych. Spróbuj ponownie.');
+                }
+            })
+            .catch(error => {
+                console.error('Błąd wysyłania:', error);
+                alert('Nie można połączyć się z serwerem. Sprawdź swoje połączenie.');
+            });
+        }
+
+        const canvas = document.getElementById('cosmic-dust-canvas');
+        const context = canvas.getContext('2d');
+        let dustParticles = [];
+
+        function dynamicallySize() {
+            canvas.width = window.innerWidth;
+            canvas.height = window.innerHeight;
+        }
+        window.addEventListener('resize', dynamicallySize);
+        dynamicallySize();
+
+        for(let i = 0; i < 55; i++) {
+            dustParticles.push({
+                x: Math.random() * canvas.width,
+                y: Math.random() * canvas.height,
+                xVelocity: (Math.random() - 0.5) * 0.07,
+                yVelocity: (Math.random() - 0.5) * 0.07,
+                radius: Math.random() * 1.4 + 0.3
+            });
+        }
+
+        function renderAtmosphere() {
+            context.clearRect(0, 0, canvas.width, canvas.height);
+            context.fillStyle = 'rgba(251, 245, 183, 0.4)';
+            dustParticles.forEach(particle => {
+                particle.x += particle.xVelocity;
+                particle.y += particle.yVelocity;
+                
+                if(particle.x < 0 || particle.x > canvas.width) particle.xVelocity *= -1;
+                if(particle.y < 0 || particle.y > canvas.height) particle.yVelocity *= -1;
+                
+                context.beginPath();
+                context.arc(particle.x, particle.y, particle.radius, 0, Math.PI * 2);
+                context.fill();
+            });
+            requestAnimationFrame(renderAtmosphere);
+        }
+        renderAtmosphere();
+    </script>
+</body>
+</html>
+
+```
